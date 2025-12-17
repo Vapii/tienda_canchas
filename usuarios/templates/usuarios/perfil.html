@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4">Perfil de Usuario</h2>
+        <ul class="list-group">
+            <li class="list-group-item"><strong>Usuario:</strong> {{ usuario.username }}</li>
+            <li class="list-group-item"><strong>Email:</strong> {{ usuario.email }}</li>
+            <li class="list-group-item"><strong>Teléfono:</strong> {{ usuario.telefono }}</li>
+            <li class="list-group-item"><strong>Rol:</strong> {{ usuario.rol }}</li>
+        </ul>
+        <a href="{% url 'lista_canchas' %}" class="btn btn-primary mt-3">Ver Canchas</a>
+    </div>
+</div>
+{% endblock %}

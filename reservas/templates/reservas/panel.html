@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Panel de Reservas{% endblock %}
+{% block content %}
+<h2>Panel de Reservas</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Cancha</th>
+            <th>Fecha</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Código</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reserva in reservas %}
+        <tr>
+            <td>{{ reserva.usuario.username }}</td>
+            <td>{{ reserva.cancha.nombre }}</td>
+            <td>{{ reserva.fecha }}</td>
+            <td>{{ reserva.hora_inicio }}</td>
+            <td>{{ reserva.hora_fin }}</td>
+            <td>{{ reserva.codigo_reserva }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No hay reservas registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

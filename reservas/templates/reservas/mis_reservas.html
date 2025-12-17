@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Mis Reservas{% endblock %}
+{% block content %}
+<h2>Mis Reservas</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Cancha</th>
+            <th>Fecha</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reserva in reservas %}
+        <tr>
+            <td>{{ reserva.codigo_reserva }}</td>
+            <td>{{ reserva.cancha.nombre }}</td>
+            <td>{{ reserva.fecha }}</td>
+            <td>{{ reserva.hora_inicio }}</td>
+            <td>{{ reserva.hora_fin }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No tienes reservas registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

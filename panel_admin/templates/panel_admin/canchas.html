@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Gestión de Canchas{% endblock %}
+
+{% block content %}
+<h2>Canchas</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Dirección</th>
+            <th>Precio</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in canchas %}
+        <tr>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.direccion }}</td>
+            <td>${{ c.precio_por_hora }}</td>
+            <td>{{ c.estado }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

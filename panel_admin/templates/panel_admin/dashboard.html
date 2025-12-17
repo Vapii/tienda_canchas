@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Panel de Control{% endblock %}
+
+{% block content %}
+<h2>Panel de Control</h2>
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Reservas Totales</h5>
+                <p>{{ total_reservas }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Ingresos</h5>
+                <p>${{ ingresos }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Canchas Ocupadas</h5>
+                <p>{{ canchas_ocupadas }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Nuevos Clientes</h5>
+                <p>{{ nuevos_clientes }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

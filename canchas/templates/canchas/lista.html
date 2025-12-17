@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Canchas{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Canchas Disponibles</h2>
+<div class="row">
+    {% for cancha in canchas %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                {% if cancha.imagen %}
+                    <img src="{{ cancha.imagen.url }}" class="card-img-top" alt="{{ cancha.nombre }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ cancha.nombre }}</h5>
+                    <p class="card-text">{{ cancha.descripcion|truncatewords:15 }}</p>
+                    <p><strong>Precio:</strong> ${{ cancha.precio_por_hora }}</p>
+                    <a href="{% url 'detalle_cancha' cancha.id %}" class="btn btn-primary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No hay canchas disponibles en este momento.</p>
+    {% endfor %}
+</div>
+{% endblock %}

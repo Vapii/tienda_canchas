@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Bienvenido{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1>Bienvenido a la Tienda de Canchas</h1>
+    <p>Reserva tu cancha favorita en segundos.</p>
+    <a href="{% url 'lista_canchas' %}" class="btn btn-primary mt-3">Ver Canchas</a>
+</div>
+{% endblock %}
